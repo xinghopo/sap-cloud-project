@@ -1,0 +1,24 @@
+{
+    "PurchaseOrders": [
+        {
+            "poNumber": "PO001001",
+            "vendorName": "供应商A",
+            "createdAt": "2026-01-10",
+            "amount": 15600.89,
+            "currency": "CNY",
+            "status": "OPEN",
+            "statusText": "未完成",
+            "creator": "张三"
+        },
+        {
+            "poNumber": "PO001002",
+            "vendorName": "供应商B",
+            "createdAt": "2026-01-12",
+            "amount": 8900.00,
+            "currency": "CNY",
+            "status": "COMPLETED",
+            "statusText": "已完成",
+            "creator": "李四"
+        }
+    ]
+}

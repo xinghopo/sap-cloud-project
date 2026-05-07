@@ -1,0 +1,88 @@
+<mvc:View 
+    controllerName="com.po.report.controller.PurchaseOrderReport"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    height="100%">
+
+    <App id="appContainer">
+        <Page 
+            title="{i18n>appTitle}"
+            busy="{viewModel>/busy}"
+            busyIndicatorDelay="0">
+            
+            <content>
+                <!-- 筛选面板（绑定i18n） -->
+                <Panel headerText="{i18n>filterPanelTitle}" class="sapUiMediumMargin">
+                    <l:Grid defaultSpan="L3 M6 S12" hSpacing="1" vSpacing="1">
+                        <!-- 采购订单编号 -->
+                        <l:VerticalLayout>
+                            <Label text="{i18n>poNumber}" />
+                            <Input id="inpPoNumber" placeholder="{i18n>poNumberPlaceholder}" />
+                        </l:VerticalLayout>
+
+                        <!-- 供应商名称 -->
+                        <l:VerticalLayout>
+                            <Label text="{i18n>vendorName}" />
+                            <Input id="inpVendorName" placeholder="{i18n>vendorNamePlaceholder}" />
+                        </l:VerticalLayout>
+
+                        <!-- 开始日期 -->
+                        <l:VerticalLayout>
+                            <Label text="{i18n>startDate}" />
+                            <DatePicker id="dpStartDate" placeholder="{i18n>startDatePlaceholder}" displayFormat="yyyy-MM-dd" />
+                        </l:VerticalLayout>
+
+                        <!-- 结束日期 + 按钮 -->
+                        <l:VerticalLayout>
+                            <Label text="{i18n>endDate}" />
+                            <DatePicker id="dpEndDate" placeholder="{i18n>endDatePlaceholder}" displayFormat="yyyy-MM-dd" />
+                            <Toolbar class="sapUiSmallMarginTop">
+                                <Button text="{i18n>searchBtn}" icon="sap-icon://search" press="onSearch" type="Emphasized" />
+                                <Button text="{i18n>resetBtn}" icon="sap-icon://reset" press="onReset" class="sapUiSmallMarginLeft" />
+                            </Toolbar>
+                        </l:VerticalLayout>
+                    </l:Grid>
+                </Panel>
+
+                <!-- 表格（绑定i18n） -->
+                <Table 
+                    id="poTable"
+                    items="{tableModel>/PurchaseOrders}"
+                    class="sapUiMediumMargin"
+                    noDataText="{i18n>tableNoData}">
+                    
+                    <columns>
+                        <Column><Text text="{i18n>colPoNumber}" /></Column>
+                        <Column><Text text="{i18n>colVendorName}" /></Column>
+                        <Column><Text text="{i18n>colCreateDate}" /></Column>
+                        <Column><Text text="{i18n>colAmount}" /></Column>
+                        <Column><Text text="{i18n>colCurrency}" /></Column>
+                        <Column><Text text="{i18n>colStatus}" /></Column>
+                        <Column><Text text="{i18n>colCreator}" /></Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{tableModel>poNumber}" />
+                                <Text text="{tableModel>vendorName}" />
+                                <Text text="{tableModel>createdAt}" />
+                                <Text text="{
+                                    path: 'tableModel>amount',
+                                    type: 'sap.ui.model.type.Float',
+                                    formatOptions: { maxFractionDigits: 2 }
+                                }" />
+                                <Text text="{tableModel>currency}" />
+                                <ObjectStatus 
+                                    text="{tableModel>statusText}" 
+                                    state="{= ${tableModel>status} === 'OPEN' ? 'Warning' : 'Success' }" />
+                                <Text text="{tableModel>creator}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </content>
+        </Page>
+    </App>
+</mvc:View>
